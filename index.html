@@ -16,7 +16,7 @@ button.primary{background:var(--green);color:white;border-color:var(--green)}but
 main{max-width:1440px;margin:auto;padding:18px}.intro{display:flex;justify-content:space-between;gap:15px;align-items:end;margin-bottom:15px}.intro h1{font:28px Georgia,serif;margin:0 0 4px}.muted{color:var(--muted);font-size:13px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar input{flex:1;min-width:190px}
 input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);font:inherit}
-#map{height:62vh;min-height:420px;border:1px solid var(--line);border-radius:13px;z-index:1}
+#map{height:62vh;min-height:420px;border:1px solid var(--line);border-radius:13px;z-index:1}.map-controls{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 8px}.map-controls button{font-size:13px;padding:7px 11px}.map-controls button.active{background:var(--green);color:#fff;border-color:var(--green)}.map-note{font-size:12px;color:var(--muted);margin:0 0 8px}
 .layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr);gap:15px}
 .panel{background:white;border:1px solid var(--line);border-radius:13px;padding:15px}
 .panel h2{font:21px Georgia,serif;margin:0 0 10px}
@@ -39,7 +39,7 @@ footer{max-width:1440px;margin:0 auto;padding:0 18px 25px;color:var(--muted);fon
 </header>
 <main>
  <section id="explore">
-  <div class="intro"><div><h1>Explore, record, and share observations and findings of your local area. Happy Harvest!</h1><div class="muted">Browse plant observations or add your own. Select a marker to open its record.</div></div>
+  <div class="intro"><div><h1>Explore, observe, record, harvest!</h1><div class="muted">Browse plant observations or add your own. Select a marker to open its record.</div></div>
    <div class="stats"><div class="stat"><b id="count">0</b><span class="muted">records</span></div><div class="stat"><b id="regions">0</b><span class="muted">regions</span></div></div>
   </div>
   <div class="toolbar">
@@ -50,7 +50,7 @@ footer{max-width:1440px;margin:0 auto;padding:0 18px 25px;color:var(--muted);fon
    <button id="importBtn">Import data</button><input id="importFile" type="file" accept=".json,application/json" class="hidden">
   </div>
   <div class="layout">
-   <div><div id="map" role="application" aria-label="Map of South Australia with plant observation pins"></div>
+   <div><div class="map-controls" aria-label="Map style"><button type="button" id="hybridBtn" class="active">Satellite + labels</button><button type="button" id="roadBtn">Road map</button></div><div id="mapNotice" class="map-note" role="status">Google Maps hybrid view is selected. Add your Google Maps API key to enable imagery.</div><div id="map" role="application" aria-label="Map of South Australia with plant observation pins"></div>
     <div class="legend">
      <span class="chip"><i class="dot" style="background:#3d8b55"></i>Edible</span><span class="chip"><i class="dot" style="background:#b07b32"></i>Fibre</span><span class="chip"><i class="dot" style="background:#8b65a8"></i>Dye</span><span class="chip"><i class="dot" style="background:#b35d50"></i>Medicinal</span><span class="chip"><i class="dot" style="background:#527e9c"></i>Other</span>
     </div>
@@ -65,7 +65,7 @@ footer{max-width:1440px;margin:0 auto;padding:0 18px 25px;color:var(--muted);fon
  </section>
 </main>
 <footer>
- This prototype stores records only in this browser on this device. It does not publish or synchronise contributions. Map tiles are provided by OpenStreetMap contributors and require an internet connection. Confirm identification, land access, conservation rules and food safety independently before harvesting or consuming any plant.
+ This prototype stores records only in this browser on this device. It does not publish or synchronise contributions. Google Maps imagery requires your own Google Maps API key and an internet connection. Confirm identification, land access, conservation rules and food safety independently before harvesting or consuming any plant.
 </footer>
 
 <dialog id="plantDialog">
@@ -106,8 +106,28 @@ const colors={'Edible':'#3d8b55','Fibre & weaving':'#b07b32','Natural dye':'#8b6
 let records=load(), markers={}, currentPhoto=null;
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(records))}catch(e){alert('Storage is full. Export your records, then remove large photos or records before saving again.');}}
+// Add your Google Maps JavaScript API key below. Restrict the key in Google Cloud.
+const GOOGLE_MAPS_API_KEY = 'PASTE_YOUR_GOOGLE_MAPS_API_KEY_HERE';
 const map=L.map('map').setView([-32.5,135.5],5);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+const fallbackLayer=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+let googleHybrid=null, googleRoad=null, activeMapStyle='hybrid';
+const hybridBtn=document.getElementById('hybridBtn'), roadBtn=document.getElementById('roadBtn'), mapNotice=document.getElementById('mapNotice');
+function setMapStyle(style){
+ activeMapStyle=style; hybridBtn.classList.toggle('active',style==='hybrid'); roadBtn.classList.toggle('active',style==='road');
+ if(googleHybrid && googleRoad){ if(map.hasLayer(fallbackLayer))map.removeLayer(fallbackLayer); [googleHybrid,googleRoad].forEach(l=>{if(map.hasLayer(l))map.removeLayer(l)}); (style==='hybrid'?googleHybrid:googleRoad).addTo(map); mapNotice.textContent=style==='hybrid'?'Google Maps satellite imagery with labels.':'Google Maps standard road map.'; }
+ else { if(!map.hasLayer(fallbackLayer))fallbackLayer.addTo(map); mapNotice.textContent='Google Maps is not connected yet. Add your API key in index.html; the map is temporarily showing OpenStreetMap.'; }
+}
+hybridBtn.addEventListener('click',()=>setMapStyle('hybrid')); roadBtn.addEventListener('click',()=>setMapStyle('road'));
+async function enableGoogleMaps(){
+ if(!GOOGLE_MAPS_API_KEY || GOOGLE_MAPS_API_KEY==='PASTE_YOUR_GOOGLE_MAPS_API_KEY_HERE') {setMapStyle('hybrid');return;}
+ try {
+  await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(GOOGLE_MAPS_API_KEY);script.async=true;script.onload=resolve;script.onerror=reject;document.head.appendChild(script)});
+  await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://unpkg.com/leaflet.gridlayer.googlemutant@0.15.0/Leaflet.GoogleMutant.js';script.onload=resolve;script.onerror=reject;document.head.appendChild(script)});
+  googleHybrid=L.gridLayer.googleMutant({type:'hybrid',maxZoom:21}); googleRoad=L.gridLayer.googleMutant({type:'roadmap',maxZoom:21});
+  setMapStyle(activeMapStyle);
+ } catch(err){mapNotice.textContent='Google Maps could not load. Check that your API key, billing and Maps JavaScript API are configured. OpenStreetMap is shown as a fallback.';}
+}
+enableGoogleMaps();
 map.on('click',e=>{openForm(null,e.latlng.lat,e.latlng.lng)});
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function markerIcon(cat){return L.divIcon({className:'',html:`<div style="width:17px;height:17px;border-radius:50%;background:${colors[cat]||'#527e9c'};border:2px solid white;box-shadow:0 1px 5px #3338"></div>`,iconSize:[17,17],iconAnchor:[8,8]})}
@@ -163,7 +183,7 @@ render();
 
 ## What this is
 A responsive, browser-based prototype for recording useful and edible plant observations in South Australia. It includes:
-- Interactive map centred on South Australia (Leaflet + OpenStreetMap)
+- Interactive map centred on South Australia (Leaflet) with Google Maps Hybrid (satellite + labels) as the intended default and a Road map toggle. OpenStreetMap is a temporary fallback until a Google Maps API key is added.
 - Add/edit/delete plant records and map pins
 - Categories for edible plants, fibre/weaving, natural dye, traditional/historical medicinal use, material/craft and other useful plants
 - Location, season, plant parts, uses, confidence, abundance, land access, safety notes, processing notes and source attribution
@@ -175,7 +195,16 @@ A responsive, browser-based prototype for recording useful and edible plant obse
 2. Open `index.html` in a modern browser while connected to the internet.
 3. For a more realistic test, serve the folder using any simple static web server (for example `python -m http.server` from this folder) and open the local address shown.
 
-No paid API key, subscription, database or licence is required for this prototype. Leaflet is open source; OpenStreetMap data/tiles are subject to their attribution and usage policies. The map needs an internet connection.
+## Enable Google Maps satellite + labels
+The map controls are already included. To enable Google imagery:
+1. Create or select a project in [Google Cloud Console](https://console.cloud.google.com/).
+2. Enable the **Maps JavaScript API** and configure billing for the project. Check current pricing and any applicable free monthly usage allowances before use.
+3. Create an API key and restrict it to the Maps JavaScript API. For a published GitHub Pages site, add an HTTP referrer restriction for your exact site domain (for example `https://YOUR-USERNAME.github.io/*`). Do not leave an unrestricted key exposed.
+4. Open `index.html` in a text editor and find `PASTE_YOUR_GOOGLE_MAPS_API_KEY_HERE`.
+5. Replace that text with your API key, keeping the surrounding quotation marks. Save the file and upload/commit the updated `index.html` to GitHub, replacing the existing file.
+6. Reload the published site. **Satellite + labels** is selected by default; **Road map** switches to Google's standard road map.
+
+Until a valid key is added, the map shows OpenStreetMap as a fallback and displays a note explaining why Google imagery is not available. Google Maps use is subject to Google's current Maps Platform terms, attribution requirements, usage limits and pricing. An internet connection is required.
 
 ## Important current limitation
 This is a local prototype, not yet a multi-user community website. Records are stored in the browser's local storage on the device where they were entered. They are not automatically shared with other users or synchronised between devices. Use Export data regularly to back up observations.
@@ -193,7 +222,7 @@ Please quote for turning this prototype into a production-ready, mobile-first Pr
 
 Suggested no/low-cost stack to discuss with provider:
 - Front end: keep the HTML/JS prototype or rebuild using a free open-source framework.
-- Map: Leaflet + OpenStreetMap; choose a tile provider or self-host tiles for production and comply with its terms. Do not assume public OSM tile servers provide unlimited free production hosting.
+- Map: Leaflet with Google Maps JavaScript API (Hybrid/Roadmap) through Leaflet.GridLayer.GoogleMutant. Review Google's current Maps Platform terms, attribution, key restrictions and pricing before production use.
 - Hosting: static hosting options may have free tiers; check current limits and commercial-use terms before launch.
 - Database/authentication: Supabase or Firebase may offer free tiers, but limits and terms can change. A provider should compare current costs, data residency, backups and privacy needs. A truly public multi-user app may incur costs as it grows.
 
