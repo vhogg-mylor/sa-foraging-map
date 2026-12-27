@@ -107,7 +107,7 @@ let records=load(), markers={}, currentPhoto=null;
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(records))}catch(e){alert('Storage is full. Export your records, then remove large photos or records before saving again.');}}
 // Add your Google Maps JavaScript API key below. Restrict the key in Google Cloud.
-const GOOGLE_MAPS_API_KEY = 'PASTE_YOUR_GOOGLE_MAPS_API_KEY_HERE';
+const GOOGLE_MAPS_API_KEY = 'AIzaSyCEXEDrFODZu6T5i1cW9hh9fILDt8NJJik';
 const map=L.map('map').setView([-32.5,135.5],5);
 const fallbackLayer=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 let googleHybrid=null, googleRoad=null, activeMapStyle='hybrid';
