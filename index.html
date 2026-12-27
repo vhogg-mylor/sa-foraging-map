@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#304d3b">
+<title>SA Foraging Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{--green:#304d3b;--sage:#e9efe7;--cream:#faf9f5;--ink:#202820;--muted:#667267;--line:#dce2d9;--rust:#a45c3b}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-size:25px}.tag{font-size:12px;opacity:.85}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,.button{border:1px solid var(--line);background:white;color:var(--green);padding:9px 13px;border-radius:9px;font-weight:650;cursor:pointer}
+button.primary{background:var(--green);color:white;border-color:var(--green)}button.active{background:var(--sage);border-color:#9aaf9b}button:focus,input:focus,select:focus,textarea:focus{outline:2px solid #8eaa8d;outline-offset:1px}
+main{max-width:1440px;margin:auto;padding:18px}.intro{display:flex;justify-content:space-between;gap:15px;align-items:end;margin-bottom:15px}.intro h1{font:28px Georgia,serif;margin:0 0 4px}.muted{color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar input{flex:1;min-width:190px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);font:inherit}
+#map{height:62vh;min-height:420px;border:1px solid var(--line);border-radius:13px;z-index:1}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr);gap:15px}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:15px}
+.panel h2{font:21px Georgia,serif;margin:0 0 10px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chip{font-size:12px;background:var(--sage);border-radius:20px;padding:5px 9px}
+.plant-list{display:grid;gap:9px;max-height:54vh;overflow:auto}.plant-card{border:1px solid var(--line);border-radius:10px;padding:11px;cursor:pointer}.plant-card:hover{background:#f7faf6}.plant-card strong{display:block}.plant-card small{color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+dialog{border:0;border-radius:15px;padding:0;width:min(720px,calc(100% - 24px));max-height:90vh;box-shadow:0 15px 55px #17231744}dialog::backdrop{background:#15211788}.modal-head{background:var(--green);color:white;padding:15px 18px;display:flex;justify-content:space-between;align-items:center}.modal-head h2{font:23px Georgia,serif;margin:0}.modal-body{padding:18px;overflow:auto;max-height:calc(90vh - 65px)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-weight:650;font-size:13px}.checks{display:flex;gap:12px;flex-wrap:wrap}.checks label{font-weight:400}.checks input{width:auto}
+.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:15px}.notice{background:#fff6e8;border-left:4px solid #c18a42;padding:11px 13px;border-radius:6px;font-size:13px;margin:12px 0}
+.hidden{display:none!important}.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{background:var(--sage);padding:8px 12px;border-radius:9px}.stat b{font-size:18px;display:block}
+footer{max-width:1440px;margin:0 auto;padding:0 18px 25px;color:var(--muted);font-size:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}#map{height:55vh}.plant-list{max-height:35vh}.intro{align-items:start;flex-direction:column}}
+@media(max-width:520px){main{padding:12px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.brand{font-size:22px}header{padding:13px}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">SA Foraging Map</div><div class="tag">A field guide and community plant atlas for South Australia</div></div>
+ <nav><button class="active" id="mapTab">Explore map</button><button id="libraryTab">Plant library</button><button class="primary" id="addBtn">＋ Add a plant</button></nav>
+</header>
+<main>
+ <section id="explore">
+  <div class="intro"><div><h1>Explore the living landscape</h1><div class="muted">Browse plant observations or add your own. Select a marker to open its record.</div></div>
+   <div class="stats"><div class="stat"><b id="count">0</b><span class="muted">records</span></div><div class="stat"><b id="regions">0</b><span class="muted">regions</span></div></div>
+  </div>
+  <div class="toolbar">
+   <input id="search" placeholder="Search plant, botanical name, use or region…" aria-label="Search plants">
+   <select id="filter"><option value="">All categories</option><option>Edible</option><option>Fibre & weaving</option><option>Natural dye</option><option>Medicinal (historical/traditional)</option><option>Material & craft</option><option>Other useful</option></select>
+   <button id="locateBtn">◎ My location</button>
+   <button id="exportBtn">Export data</button>
+   <button id="importBtn">Import data</button><input id="importFile" type="file" accept=".json,application/json" class="hidden">
+  </div>
+  <div class="layout">
+   <div><div id="map" role="application" aria-label="Map of South Australia with plant observation pins"></div>
+    <div class="legend">
+     <span class="chip"><i class="dot" style="background:#3d8b55"></i>Edible</span><span class="chip"><i class="dot" style="background:#b07b32"></i>Fibre</span><span class="chip"><i class="dot" style="background:#8b65a8"></i>Dye</span><span class="chip"><i class="dot" style="background:#b35d50"></i>Medicinal</span><span class="chip"><i class="dot" style="background:#527e9c"></i>Other</span>
+    </div>
+   </div>
+   <aside class="panel"><h2>Recent observations</h2><div class="muted" style="margin-bottom:10px">Select an entry to centre the map on its pin.</div><div id="plantList" class="plant-list"></div></aside>
+  </div>
+ </section>
+ <section id="library" class="hidden">
+  <div class="intro"><div><h1>Plant library</h1><div class="muted">A searchable catalogue of recorded observations on this device.</div></div><button class="primary" id="addBtn2">＋ Add a plant</button></div>
+  <div class="toolbar"><input id="librarySearch" placeholder="Search the plant library…"><select id="libraryFilter"><option value="">All categories</option><option>Edible</option><option>Fibre & weaving</option><option>Natural dye</option><option>Medicinal (historical/traditional)</option><option>Material & craft</option><option>Other useful</option></select></div>
+  <div id="libraryList" class="plant-list" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr));max-height:none"></div>
+ </section>
+</main>
+<footer>
+ This prototype stores records only in this browser on this device. It does not publish or synchronise contributions. Map tiles are provided by OpenStreetMap contributors and require an internet connection. Confirm identification, land access, conservation rules and food safety independently before harvesting or consuming any plant.
+</footer>
+
+<dialog id="plantDialog">
+ <div class="modal-head"><h2 id="dialogTitle">Add a plant observation</h2><button id="closeDialog" aria-label="Close">✕</button></div>
+ <div class="modal-body">
+  <form id="plantForm">
+   <input type="hidden" id="recordId">
+   <div class="form-grid">
+    <div class="field"><label for="common">Common name *</label><input id="common" required maxlength="100" placeholder="e.g. Long-leaved mat-rush"></div>
+    <div class="field"><label for="botanical">Botanical name</label><input id="botanical" maxlength="120" placeholder="e.g. Lomandra longifolia"></div>
+    <div class="field"><label for="category">Main use/category *</label><select id="category" required><option value="">Choose…</option><option>Edible</option><option>Fibre & weaving</option><option>Natural dye</option><option>Medicinal (historical/traditional)</option><option>Material & craft</option><option>Other useful</option></select></div>
+    <div class="field"><label for="plantPart">Plant part used</label><input id="plantPart" placeholder="Leaf, fruit, seed, bark…"></div>
+    <div class="field"><label for="region">Region / locality</label><input id="region" placeholder="e.g. Adelaide Hills"></div>
+    <div class="field"><label for="season">Season / timing</label><input id="season" placeholder="e.g. flowers in spring"></div>
+    <div class="field"><label for="latitude">Latitude *</label><input id="latitude" type="number" step="any" min="-39" max="-25" required placeholder="-34.9"></div>
+    <div class="field"><label for="longitude">Longitude *</label><input id="longitude" type="number" step="any" min="129" max="141" required placeholder="138.6"></div>
+    <div class="field"><label for="confidence">Identification confidence</label><select id="confidence"><option>Unconfirmed</option><option>Probable</option><option>Confirmed by qualified source</option></select></div>
+    <div class="field"><label for="abundance">Observed abundance</label><select id="abundance"><option>Not recorded</option><option>Single plant</option><option>Occasional</option><option>Common locally</option><option>Abundant at site</option></select></div>
+    <div class="field full"><label>Additional uses (select all that apply)</label><div class="checks" id="uses">
+      <label><input type="checkbox" value="Food"> Food</label><label><input type="checkbox" value="Fibre / cordage"> Fibre / cordage</label><label><input type="checkbox" value="Weaving"> Weaving</label><label><input type="checkbox" value="Dye / pigment"> Dye / pigment</label><label><input type="checkbox" value="Medicine (traditional/historical)"> Medicine (traditional/historical)</label><label><input type="checkbox" value="Tools / materials"> Tools / materials</label><label><input type="checkbox" value="Habitat / ecological"> Habitat / ecological</label>
+    </div></div>
+    <div class="field full"><label for="access">Land access / collection permission</label><select id="access"><option>Not checked — observation only</option><option>Private land — permission obtained</option><option>Private land — permission required</option><option>Public land — rules checked</option><option>Protected area — do not collect</option><option>Unknown — do not collect</option></select></div>
+    <div class="field full"><label for="cautions">Safety, toxicity and harvesting cautions</label><textarea id="cautions" rows="2" placeholder="Record known risks and what still needs checking."></textarea></div>
+    <div class="field full"><label for="description">Identification notes and description</label><textarea id="description" rows="3" placeholder="Describe leaves, flowers, fruit, habitat and identifying features."></textarea></div>
+    <div class="field full"><label for="processing">Preparation / processing notes</label><textarea id="processing" rows="3" placeholder="Food preparation or fibre processing notes; cite sources where possible."></textarea></div>
+    <div class="field full"><label for="source">Source / reference / knowledge attribution</label><input id="source" placeholder="Book, website, publication or knowledge holder (with permission)"></div>
+    <div class="field full"><label for="photo">Photo (optional; stored in this browser)</label><input id="photo" type="file" accept="image/*"><div id="photoPreview" class="muted"></div></div>
+   </div>
+   <div class="notice"><b>Foraging safety:</b> This is a community observation tool, not an identification or food-safety authority. Never eat a plant based on an unverified record. Do not collect from protected areas or without permission. Do not publish sensitive locations of rare, threatened or culturally significant plants.</div>
+   <div class="actions"><button type="button" id="deleteBtn" class="hidden">Delete record</button><button type="button" id="cancelBtn">Cancel</button><button type="submit" class="primary">Save observation</button></div>
+  </form>
+ </div>
+</dialog>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const KEY='sa-foraging-records-v1';
+const colors={'Edible':'#3d8b55','Fibre & weaving':'#b07b32','Natural dye':'#8b65a8','Medicinal (historical/traditional)':'#b35d50','Material & craft':'#527e9c','Other useful':'#527e9c'};
+let records=load(), markers={}, currentPhoto=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(records))}catch(e){alert('Storage is full. Export your records, then remove large photos or records before saving again.');}}
+const map=L.map('map').setView([-32.5,135.5],5);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+map.on('click',e=>{openForm(null,e.latlng.lat,e.latlng.lng)});
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function markerIcon(cat){return L.divIcon({className:'',html:`<div style="width:17px;height:17px;border-radius:50%;background:${colors[cat]||'#527e9c'};border:2px solid white;box-shadow:0 1px 5px #3338"></div>`,iconSize:[17,17],iconAnchor:[8,8]})}
+function filtered(q,cat){q=q.toLowerCase();return records.filter(r=>(!cat||r.category===cat)&&(!q||[r.common,r.botanical,r.region,r.description,r.processing,(r.uses||[]).join(' ')].join(' ').toLowerCase().includes(q)))}
+function render(){
+ Object.values(markers).forEach(m=>map.removeLayer(m));markers={};
+ records.forEach(r=>{if(Number.isFinite(+r.lat)&&Number.isFinite(+r.lng)){let m=L.marker([+r.lat,+r.lng],{icon:markerIcon(r.category)}).addTo(map);m.bindPopup(`<b>${safe(r.common)}</b><br><i>${safe(r.botanical)}</i><br>${safe(r.category)}<br><button onclick="editRecord('${r.id}')">Open record</button>`);markers[r.id]=m}});
+ document.getElementById('count').textContent=records.length;document.getElementById('regions').textContent=new Set(records.map(r=>r.region).filter(Boolean)).size;
+ renderLists(); 
+}
+function card(r){return `<div class="plant-card" onclick="focusRecord('${r.id}')"><strong><i class="dot" style="background:${colors[r.category]||'#527e9c'}"></i>${safe(r.common)}</strong><small>${safe(r.botanical||'Botanical name not recorded')} · ${safe(r.region||'Region not recorded')}</small><div class="muted">${safe(r.category)} · ${safe(r.confidence||'Unconfirmed')}</div></div>`}
+function renderLists(){
+ let q=document.getElementById('search').value,cat=document.getElementById('filter').value,items=filtered(q,cat).slice().reverse();
+ document.getElementById('plantList').innerHTML=items.length?items.map(card).join(''):'<div class="muted">No matching records yet. Add the first observation.</div>';
+ let q2=document.getElementById('librarySearch').value,c2=document.getElementById('libraryFilter').value,lib=filtered(q2,c2).slice().reverse();
+ document.getElementById('libraryList').innerHTML=lib.length?lib.map(card).join(''):'<div class="muted">No matching records.</div>';
+}
+function focusRecord(id){let r=records.find(x=>x.id===id);if(!r)return;document.getElementById('explore').classList.remove('hidden');document.getElementById('library').classList.add('hidden');document.getElementById('mapTab').classList.add('active');document.getElementById('libraryTab').classList.remove('active');map.setView([r.lat,r.lng],13);markers[id]?.openPopup()}
+function clearForm(){document.getElementById('plantForm').reset();document.getElementById('recordId').value='';currentPhoto=null;document.getElementById('photoPreview').textContent='';document.getElementById('deleteBtn').classList.add('hidden')}
+function openForm(id=null,lat=null,lng=null){
+ clearForm();let r=records.find(x=>x.id===id);
+ document.getElementById('dialogTitle').textContent=r?'Edit plant observation':'Add a plant observation';
+ document.getElementById('deleteBtn').classList.toggle('hidden',!r);
+ if(r){for(let [k,v] of Object.entries({recordId:r.id,common:r.common,botanical:r.botanical,category:r.category,plantPart:r.plantPart,region:r.region,season:r.season,latitude:r.lat,longitude:r.lng,confidence:r.confidence,abundance:r.abundance,access:r.access,cautions:r.cautions,description:r.description,processing:r.processing,source:r.source}))document.getElementById(k).value=v??'';
+ document.querySelectorAll('#uses input').forEach(c=>c.checked=(r.uses||[]).includes(c.value));currentPhoto=r.photo||null;document.getElementById('photoPreview').textContent=currentPhoto?'Photo attached to this record.':'';}
+ else{document.getElementById('latitude').value=lat??'';document.getElementById('longitude').value=lng??''}
+ document.getElementById('plantDialog').showModal();
+}
+window.editRecord=id=>openForm(id);
+window.focusRecord=focusRecord;
+document.getElementById('plantForm').addEventListener('submit',e=>{
+ e.preventDefault();let id=document.getElementById('recordId').value||crypto.randomUUID();
+ let r={id,common:val('common'),botanical:val('botanical'),category:val('category'),plantPart:val('plantPart'),region:val('region'),season:val('season'),lat:+val('latitude'),lng:+val('longitude'),confidence:val('confidence'),abundance:val('abundance'),access:val('access'),cautions:val('cautions'),description:val('description'),processing:val('processing'),source:val('source'),uses:[...document.querySelectorAll('#uses input:checked')].map(c=>c.value),photo:currentPhoto,updated:new Date().toISOString()};
+ if(r.lat < -39||r.lat > -25||r.lng < 129||r.lng > 141){alert('Please enter coordinates within South Australia.');return}
+ let i=records.findIndex(x=>x.id===id);if(i>=0)records[i]=r;else records.push(r);persist();document.getElementById('plantDialog').close();render();map.setView([r.lat,r.lng],12);markers[id]?.openPopup();
+});
+function val(id){return document.getElementById(id).value.trim()}
+document.getElementById('photo').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;if(f.size>1200000){alert('Please choose an image smaller than 1.2 MB for this browser-based prototype.');e.target.value='';return}let rd=new FileReader();rd.onload=()=>{currentPhoto=rd.result;document.getElementById('photoPreview').textContent='Photo ready to save.'};rd.readAsDataURL(f)});
+document.getElementById('deleteBtn').onclick=()=>{let id=val('recordId');if(confirm('Delete this plant observation from this device?')){records=records.filter(r=>r.id!==id);persist();document.getElementById('plantDialog').close();render()}};
+document.getElementById('addBtn').onclick=()=>openForm();document.getElementById('addBtn2').onclick=()=>openForm();
+document.getElementById('closeDialog').onclick=()=>document.getElementById('plantDialog').close();document.getElementById('cancelBtn').onclick=()=>document.getElementById('plantDialog').close();
+['search','filter','librarySearch','libraryFilter'].forEach(id=>document.getElementById(id).addEventListener('input',renderLists));
+document.getElementById('mapTab').onclick=()=>{document.getElementById('explore').classList.remove('hidden');document.getElementById('library').classList.add('hidden');document.getElementById('mapTab').classList.add('active');document.getElementById('libraryTab').classList.remove('active');setTimeout(()=>map.invalidateSize(),100)};
+document.getElementById('libraryTab').onclick=()=>{document.getElementById('library').classList.remove('hidden');document.getElementById('explore').classList.add('hidden');document.getElementById('libraryTab').classList.add('active');document.getElementById('mapTab').classList.remove('active')};
+document.getElementById('locateBtn').onclick=()=>{if(!navigator.geolocation){alert('Location is not available in this browser.');return}navigator.geolocation.getCurrentPosition(p=>map.setView([p.coords.latitude,p.coords.longitude],13),()=>alert('Could not access your location. Check browser permissions.'),{enableHighAccuracy:true,timeout:10000})};
+document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({app:'SA Foraging Map',version:1,exported:new Date().toISOString(),records},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sa-foraging-records.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),incoming=Array.isArray(d)?d:d.records;if(!Array.isArray(incoming))throw Error();let byId=new Map(records.map(r=>[r.id,r]));incoming.forEach(r=>{if(r.id&&r.common&&Number.isFinite(+r.lat)&&Number.isFinite(+r.lng))byId.set(r.id,r)});records=[...byId.values()];persist();render();alert('Import complete. Existing records with matching IDs were updated.')}catch(err){alert('Could not import this file. Please choose a valid SA Foraging Map JSON export.')}e.target.value=''};
+render();
+</script>
+</body></html>
+# SA Foraging Map — free website prototype
+
+## What this is
+A responsive, browser-based prototype for recording useful and edible plant observations in South Australia. It includes:
+- Interactive map centred on South Australia (Leaflet + OpenStreetMap)
+- Add/edit/delete plant records and map pins
+- Categories for edible plants, fibre/weaving, natural dye, traditional/historical medicinal use, material/craft and other useful plants
+- Location, season, plant parts, uses, confidence, abundance, land access, safety notes, processing notes and source attribution
+- Search, filters, browser geolocation, JSON export/import
+- Optional photo attachment stored with the record in browser storage
+
+## Run it
+1. Unzip this folder.
+2. Open `index.html` in a modern browser while connected to the internet.
+3. For a more realistic test, serve the folder using any simple static web server (for example `python -m http.server` from this folder) and open the local address shown.
+
+No paid API key, subscription, database or licence is required for this prototype. Leaflet is open source; OpenStreetMap data/tiles are subject to their attribution and usage policies. The map needs an internet connection.
+
+## Important current limitation
+This is a local prototype, not yet a multi-user community website. Records are stored in the browser's local storage on the device where they were entered. They are not automatically shared with other users or synchronised between devices. Use Export data regularly to back up observations.
+
+## Handoff brief for a website provider
+Please quote for turning this prototype into a production-ready, mobile-first Progressive Web App (PWA) with:
+1. A persistent shared database and secure API.
+2. User accounts, roles and moderation/approval workflow.
+3. Public/private observations and user-controlled location precision.
+4. Image storage with size limits and metadata stripping.
+5. Map clustering, regional search, filters and accessible list/map views.
+6. CSV/JSON export, backup and data deletion tools.
+7. Admin tools for correcting taxonomy, merging duplicates and flagging unsafe claims.
+8. A clear privacy policy, terms, community guidelines and reporting process.
+
+Suggested no/low-cost stack to discuss with provider:
+- Front end: keep the HTML/JS prototype or rebuild using a free open-source framework.
+- Map: Leaflet + OpenStreetMap; choose a tile provider or self-host tiles for production and comply with its terms. Do not assume public OSM tile servers provide unlimited free production hosting.
+- Hosting: static hosting options may have free tiers; check current limits and commercial-use terms before launch.
+- Database/authentication: Supabase or Firebase may offer free tiers, but limits and terms can change. A provider should compare current costs, data residency, backups and privacy needs. A truly public multi-user app may incur costs as it grows.
+
+## South Australian safety, legal and cultural requirements
+- Do not present community observations as confirmed plant identification or food-safety advice.
+- Never encourage eating a plant based only on a pin or user-submitted photo. Require independent expert verification and authoritative references for any edible-use guidance.
+- Include toxicity, lookalike and preparation warnings where relevant, and allow moderators to mark records as unverified or unsafe.
+- Make land access and collection permissions explicit. Public land does not automatically mean harvesting is allowed. Users must check the rules for the particular land manager and location.
+- Protect threatened species, rare populations, culturally sensitive places and precise locations where disclosure could cause harm. Consider obscuring coordinates by default.
+- Respect Aboriginal and Torres Strait Islander cultural and intellectual property. Do not publish Indigenous plant knowledge, language, stories or practices without free, prior and informed consent and agreed attribution, access and benefit-sharing. Community governance should be designed with relevant Traditional Owners and knowledge holders, not added as an afterthought.
+- Get South Australian legal, privacy, conservation and food-safety advice before public launch.
+
+## Data format
+The JSON export contains a top-level `records` array. Each record includes an ID, common/botanical name, category, coordinates, plant parts, uses, season, region, identification confidence, abundance, access status, safety and descriptive notes, source, optional photo data and last-updated timestamp.
+
+## Suggested next stage
+Before paying for development, test this prototype with a small group and agree on:
+- whether pins are public, private or moderated;
+- whether exact coordinates are ever shown;
+- who can verify/edit plant records;
+- how Indigenous knowledge and sensitive species information are governed;
+- which hosting/database provider can meet the budget and privacy requirements.
+
+# Plant record fields
+
+| Field | Purpose |
+|---|---|
+| Common name / botanical name | Naming and taxonomy |
+| Main category | Edible; fibre & weaving; natural dye; medicinal (historical/traditional); material & craft; other useful |
+| Plant part | Leaf, fruit, seed, root, bark, etc. |
+| Additional uses | Food, fibre, weaving, dye, traditional medicine, tools/materials, habitat |
+| Region / locality and coordinates | Observation location |
+| Season | Flowering, fruiting, observation and possible harvest timing |
+| Identification confidence | Unconfirmed, probable, confirmed by qualified source |
+| Abundance | Single, occasional, common locally, abundant |
+| Land access / permission | Observation-only, permission status, protected area, unknown |
+| Cautions | Toxicity, lookalikes, preparation and harvesting cautions |
+| Description | Identification and habitat notes |
+| Processing | Food or fibre processing notes |
+| Source / attribution | Published references or consented knowledge attribution |
+| Photo | Optional image |
