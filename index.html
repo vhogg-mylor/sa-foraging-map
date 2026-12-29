@@ -118,8 +118,26 @@ function setMapStyle(style){
  else { if(!map.hasLayer(fallbackLayer))fallbackLayer.addTo(map); mapNotice.textContent='Google Maps is not connected yet. Add your API key in index.html; the map is temporarily showing OpenStreetMap.'; }
 }
 hybridBtn.addEventListener('click',()=>setMapStyle('hybrid')); roadBtn.addEventListener('click',()=>setMapStyle('road'));
-async function enableGoogleMaps(){
- if(!GOOGLE_MAPS_API_KEY || GOOGLE_MAPS_API_KEY==='PASTE_YOUR_GOOGLE_MAPS_API_KEY_HERE') {setMapStyle('hybrid');return;}
+googleHybrid=L.gridLayer.googleMutant({
+      type:'hybrid',
+      maxZoom:21
+    });
+
+    googleRoad=L.gridLayer.googleMutant({
+      type:'roadmap',
+      maxZoom:21
+    });
+
+    setMapStyle(activeMapStyle);
+
+  } catch(err){
+    console.error('SA Foraging Map Google Maps error:',err);
+    mapNotice.textContent=
+      'Google Maps could not initialise: '+err.message+
+      ' Open the browser console for details.';
+    if(!map.hasLayer(fallbackLayer))fallbackLayer.addTo(map);
+  }
+}
  try {
   await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(GOOGLE_MAPS_API_KEY);script.async=true;script.onload=resolve;script.onerror=reject;document.head.appendChild(script)});
   await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://unpkg.com/leaflet.gridlayer.googlemutant@0.15.0/Leaflet.GoogleMutant.js';script.onload=resolve;script.onerror=reject;document.head.appendChild(script)});
