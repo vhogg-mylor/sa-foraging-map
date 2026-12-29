@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#294b3a">
+<meta name="description" content="A community field guide and resource map for South Australia.">
+<title>Forage SA · Community resource map</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./styles.css">
+<script src="./config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Forage SA home"><span class="brand-mark" aria-hidden="true">✳</span><span>forage<span class="brand-sa"> SA</span><small>South Australian resource map</small></span></a>
+  <nav class="desktop-actions" aria-label="Tools">
+    <button class="btn subtle" id="identifyBtn"><span aria-hidden="true">◉</span> Identify plant</button>
+    <button class="btn subtle" id="installBtn" hidden>Install app</button>
+    <button class="btn subtle" id="accountBtn">Sign in</button>
+    <button class="btn primary" id="addBtn">＋ Add a pin</button>
+  </nav>
+</header>
+<main class="workspace">
+  <aside class="sidebar" aria-label="Explore resources">
+    <div class="sidebar-head">
+      <div class="eyebrow">EXPLORE SOUTH AUSTRALIA</div>
+      <h1>Find a resource</h1>
+      <label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Search plants, uses, regions…" autocomplete="off" aria-label="Search resources"></label>
+      <div id="filters" class="filters" aria-label="Resource categories"></div>
+      <div class="switch-row"><label for="scope">Show</label><select id="scope"><option value="all">All visible pins</option><option value="mine">My pins</option><option value="public">Public pins</option><option value="private">My private pins</option><option value="ready">Available pins</option><option value="resting">Resting areas</option></select></div>
+      <div id="connection" class="connection" role="status"></div>
+    </div>
+    <section class="results"><div class="results-header"><span id="count">0 resources</span><button class="text-btn" id="refreshBtn">Refresh</button></div><div id="results"></div></section>
+    <footer class="sidebar-footer"><button id="guideBtn" class="text-btn">Responsible foraging &amp; safety</button><div class="legend"><span class="legend-dot"></span> Resting · 7-day cooldown</div></footer>
+  </aside>
+  <section class="map-area" aria-label="Map of South Australia">
+    <div id="map"></div>
+    <div class="map-top">
+      <div class="map-control"><button class="active" id="hybridBtn">Satellite + labels</button><button id="roadBtn">Road map</button></div>
+      <button class="map-control single" id="locationBtn" title="Centre on my location">◎ My location</button>
+    </div>
+    <div id="mapMessage" class="map-message" role="status">Loading Google Maps…</div>
+    <div id="pickBanner" class="pick-banner" hidden><strong>Choose a location</strong><span>Tap the map where you found the resource.</span><button id="cancelPick" class="btn small neutral">Cancel</button></div>
+    <div id="details" class="details" hidden></div>
+    <div class="mobile-nav"><button id="mobileExplore">⌕ Explore</button><button id="mobileIdentify">◉ Identify</button><button id="mobileAdd" class="mobile-primary">＋ Pin</button><button id="mobileAccount">◎ Account</button></div>
+  </section>
+</main>
+<dialog id="pinDialog"><form id="pinForm">
+  <div class="dialog-head"><h2 id="pinTitle">Add a resource</h2><button type="button" class="close" data-close="pinDialog" aria-label="Close">×</button></div>
+  <div class="dialog-body">
+    <label>Common name <span class="required">*</span><input id="pinName" required maxlength="100" placeholder="e.g. Native raspberry"></label>
+    <label>Botanical name<input id="pinScientific" maxlength="150" placeholder="Genus species"></label>
+    <div class="two"><label>Resource type <span class="required">*</span><select id="pinCategory" required><option value="" disabled selected>Select a resource type</option><option value="food">Food</option><option value="fibre">Fibre / weaving</option><option value="dye">Natural dye</option><option value="medicinal">Medicinal / historical record</option></select></label><label>Visibility<select id="pinVisibility"><option value="private">Private · only me</option><option value="public">Public · everyone</option></select></label></div>
+    <div class="location-heading"><strong>Location</strong><button type="button" id="chooseMapBtn" class="text-btn">Choose on map</button></div>
+    <div class="two"><label>Latitude<input type="number" id="pinLat" step="any" min="-39" max="-25" required></label><label>Longitude<input type="number" id="pinLng" step="any" min="128" max="142" required></label></div>
+    <label>Region / locality<input id="pinRegion" maxlength="120" placeholder="e.g. Adelaide Hills"></label>
+    <div class="two"><label>Part observed<input id="pinPart" maxlength="150" placeholder="Leaves, flowers, bark…"></label><label>Season<input id="pinSeason" maxlength="100" placeholder="Summer, autumn…"></label></div>
+    <label>Land access<select id="pinAccess"><option>Not checked</option><option>Permission obtained</option><option>Observation only / no collection</option></select></label><div class="two"><label>Abundance<select id="pinAbundance"><option>Not assessed</option><option>Scarce</option><option>Scattered</option><option>Abundant</option></select></label><label>Identification certainty<select id="pinConfidence"><option>Unverified</option><option>Likely</option><option>Expert verified</option></select></label></div>
+    <label>Notes / uses<textarea id="pinNotes" rows="3" maxlength="2000" placeholder="Describe the resource and its condition; do not assume it is safe to consume."></textarea></label>
+    <label>Source / safety cautions<textarea id="pinCautions" rows="2" maxlength="1000" placeholder="Reference, lookalikes, access restrictions…"></textarea></label>
+    <label class="check"><input id="pinResponsible" type="checkbox" required><span>I will respect land access, protected species and cultural knowledge. I will not share sensitive or threatened plant locations publicly.</span></label>
+    <p class="hint" id="privacyHint"></p><div class="form-error" id="pinError" role="alert"></div>
+  </div>
+  <div class="dialog-foot"><button type="button" class="btn neutral" data-close="pinDialog">Cancel</button><button class="btn primary" id="saveBtn">Save pin</button></div>
+</form></dialog>
+<dialog id="identifyDialog"><form id="identifyForm">
+  <div class="dialog-head"><h2>Identify a plant</h2><button type="button" class="close" data-close="identifyDialog" aria-label="Close">×</button></div>
+  <div class="dialog-body"><p class="muted">Photograph a single plant in good light. A leaf, flower or fruit close-up works best.</p><label class="photo-drop" for="photoInput"><span id="photoPlaceholder">◉<br><strong>Take or choose a photo</strong><br><small>JPG or PNG</small></span><img id="photoPreview" alt="Selected plant" hidden><input id="photoInput" type="file" accept="image/jpeg,image/png" required></label>
+  <label>Plant part<select id="photoOrgan"><option value="auto">Detect automatically</option><option value="leaf">Leaf</option><option value="flower">Flower</option><option value="fruit">Fruit</option><option value="bark">Bark</option></select></label>
+  <p class="hint">Your photo is sent to Pl@ntNet for suggestions when you select Identify. A photo match is not proof of identity, edibility, medicinal safety or permission to gather.</p>
+  <div id="identifyError" class="form-error" role="alert"></div><div id="identifyResults" aria-live="polite"></div></div>
+  <div class="dialog-foot"><button type="button" class="btn neutral" data-close="identifyDialog">Close</button><button class="btn primary" id="identifySubmit">Identify plant</button></div>
+</form></dialog>
+<dialog id="accountDialog"><form id="accountForm">
+  <div class="dialog-head"><h2>Your account</h2><button type="button" class="close" data-close="accountDialog" aria-label="Close">×</button></div>
+  <div class="dialog-body"><div id="accountStatus"></div><div id="loginFields"><p>Sign in to share public pins and keep your private pins synced on your devices.</p><label>Email address<input id="emailInput" type="email" placeholder="you@example.com" required></label><p class="hint">We'll email you a secure sign-in link.</p></div><div id="accountError" class="form-error" role="alert"></div></div>
+  <div class="dialog-foot"><button type="button" class="btn neutral" data-close="accountDialog">Close</button><button id="logoutBtn" type="button" class="btn neutral" hidden>Sign out</button><button class="btn primary" id="loginBtn">Send sign-in link</button></div>
+</form></dialog>
+<dialog id="guideDialog"><div class="dialog-head"><h2>Forage responsibly</h2><button type="button" class="close" data-close="guideDialog" aria-label="Close">×</button></div><div class="dialog-body guidance"><p>Forage SA is a community observation map, not a foraging permit or a guide to safe consumption.</p><ul><li>Check the landholder's permission and local rules before gathering. Do not collect in protected areas without appropriate authorisation.</li><li>Don't disclose threatened species or culturally sensitive locations. Keep uncertain records private.</li><li>Do not eat or use a plant medicinally based only on a photo match or community observation.</li><li>Report any harvesting using “Mark as harvested”. Grey areas show a requested seven-day rest within 100 metres of the observation. This is a community courtesy, not a measure of ecological recovery.</li></ul><p>Check <a href="https://www.environment.sa.gov.au/" target="_blank" rel="noopener">South Australia's environment department</a> for local guidance.</p></div><div class="dialog-foot"><button class="btn primary" data-close="guideDialog">Understood</button></div></dialog>
+<dialog id="installDialog"><div class="dialog-head"><h2>Install Forage SA</h2><button type="button" class="close" data-close="installDialog" aria-label="Close">×</button></div><div class="dialog-body"><p><strong>iPhone / iPad:</strong> open in Safari, tap Share, then Add to Home Screen.</p><p><strong>Android:</strong> open in Chrome, tap the menu, then Install app or Add to Home screen.</p><p><strong>Computer:</strong> open in Chrome or Edge and select the install icon in the address bar or the browser menu, if available.</p><p class="hint">The map, account sync and plant identification require an internet connection.</p></div><div class="dialog-foot"><button class="btn primary" data-close="installDialog">Done</button></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
