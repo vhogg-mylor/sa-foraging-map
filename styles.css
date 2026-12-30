@@ -43,7 +43,7 @@ dialog{padding:0;border:1px solid var(--line);border-radius:16px;width:min(530px
 @media(max-width:650px){.map-plant-search{top:57px;left:9px;right:9px;width:auto}.map-plant-search input{font-size:16px;padding:8px 2px}.map-plant-search form>button{padding:9px 14px}.sidebar{top:115px}.map-message,.pick-banner{top:116px}}
 
 /* Single map pin action and a dedicated botanical library view. */
-.floating-add .map-add{background:#C58A50;color:#302016;border-color:#9D6539;box-shadow:0 3px 15px #0003}
+.floating-add .map-add{background:#C58A30;color:#302016;border-color:#9D6539;box-shadow:0 3px 15px #0003}
 .floating-add .map-add:hover,.floating-add .map-add:focus-visible{background:#D39B65;color:#302016}
 .library-nav{background:#e9f0e5!important;border-color:#d6e4d3;color:var(--forest)}
 .library-nav:hover{background:#dcebd8!important}
