@@ -28,12 +28,1514 @@ function categoryIcon(type,resting=false,cls='category-icon'){
  const img=document.createElement('img');img.src=iconURL(type,resting);img.alt='';img.className=cls;img.setAttribute('aria-hidden','true');return img;
 }
 
+// Source-linked public reference; not an identification or consumption guide.
+const VERIFIED_LIBRARY=[
+ {
+  "name": "Quandong",
+  "scientific": "Santalum acuminatum",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "native peach desert peach wild peach urti",
+  "origin": "native-sa",
+  "detail": "Documented native fruit; cultural and food reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/638"
+   ],
+   [
+    "Warndu • Indigenous-owned First Nations food guide",
+    "https://warndu.com/blogs/first-nations-food-guide/quandong-urti-from-the-flinders-ranges-in-south-australia"
+   ]
+  ]
+ },
+ {
+  "name": "Muntries",
+  "scientific": "Kunzea pomifera",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "muntrie muntaberry emu apple native cranberry",
+  "origin": "native-sa",
+  "detail": "Documented native fruit with First Nations food history.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3147"
+   ],
+   [
+    "Warndu • Indigenous-owned First Nations food guide",
+    "https://warndu.com/blogs/first-nations-food-guide/the-antioxidant-kings-muntries"
+   ],
+   [
+    "Landscape SA • Bush Food Plants of the South East",
+    "https://cdn.environment.sa.gov.au/landscape/docs/lc/BushFoods-Poster-v2.pdf"
+   ],
+   [
+    "Leanne Williams (Buandig) • Bush Tucker Foods for Adelaide Area, published by Sustainable Communities SA",
+    "https://www.sustainablecommunitiessa.org.au/wp-content/uploads/2021/12/Appendices-GGGYO-2021.pdf#page=3"
+   ]
+  ]
+ },
+ {
+  "name": "Wild orange",
+  "scientific": "Capparis mitchellii",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "native orange",
+  "origin": "native-sa",
+  "detail": "Native fruit documented by the State Herbarium.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17978"
+   ]
+  ]
+ },
+ {
+  "name": "Sweet apple-berry",
+  "scientific": "Billardiera cymosa",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "apple berry appleberry",
+  "origin": "native-sa",
+  "detail": "Traditional native fruit recorded in South East SA.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/2806"
+   ],
+   [
+    "Landscape SA • Bush Food Plants of the South East",
+    "https://cdn.environment.sa.gov.au/landscape/docs/lc/BushFoods-Poster-v2.pdf"
+   ],
+   [
+    "Leanne Williams (Buandig) • Bush Tucker Foods for Adelaide Area, published by Sustainable Communities SA",
+    "https://www.sustainablecommunitiessa.org.au/wp-content/uploads/2021/12/Appendices-GGGYO-2021.pdf#page=3"
+   ]
+  ]
+ },
+ {
+  "name": "Karkalla",
+  "scientific": "Carpobrotus rossii",
+  "categories": [
+   "fruit",
+   "vegetables",
+   "medicinal"
+  ],
+  "terms": "native pigface coastal pigface",
+  "origin": "native-sa",
+  "detail": "Documented traditional food and medicinal history; not treatment advice.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/61"
+   ],
+   [
+    "SA Department for Environment and Water • Native groundcovers",
+    "https://www.environment.sa.gov.au/goodliving/posts/2025/10/south-australian-native-groundcovers"
+   ],
+   [
+    "Leanne Williams (Buandig) • Bush Tucker Foods for Adelaide Area, published by Sustainable Communities SA",
+    "https://www.sustainablecommunitiessa.org.au/wp-content/uploads/2021/12/Appendices-GGGYO-2021.pdf#page=3"
+   ]
+  ]
+ },
+ {
+  "name": "Inland pigface",
+  "scientific": "Carpobrotus modestus",
+  "categories": [
+   "fruit",
+   "vegetables",
+   "medicinal"
+  ],
+  "terms": "karkalla pigface",
+  "origin": "native-sa",
+  "detail": "Documented traditional food and medicinal history; not treatment advice.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/730"
+   ],
+   [
+    "Leanne Williams (Buandig) • Bush Tucker Foods for Adelaide Area, published by Sustainable Communities SA",
+    "https://www.sustainablecommunitiessa.org.au/wp-content/uploads/2021/12/Appendices-GGGYO-2021.pdf#page=3"
+   ],
+   [
+    "Barossa Bushgardens • Traditional Uses Trail",
+    "https://www.barossa.sa.gov.au/assets/downloads/brochures/barossa-bushgardens-traditional-uses-trail-brochure.pdf"
+   ]
+  ]
+ },
+ {
+  "name": "Native cherry",
+  "scientific": "Exocarpos cupressiformis",
+  "categories": [
+   "fruit",
+   "medicinal"
+  ],
+  "terms": "native cherry cherry ballart",
+  "origin": "native-sa",
+  "detail": "Documented native fruit and traditional medicinal history. Do not infer other parts are edible.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/828"
+   ],
+   [
+    "Leanne Williams (Buandig) • Bush Tucker Foods for Adelaide Area, published by Sustainable Communities SA",
+    "https://www.sustainablecommunitiessa.org.au/wp-content/uploads/2021/12/Appendices-GGGYO-2021.pdf#page=3"
+   ]
+  ]
+ },
+ {
+  "name": "Ruby saltbush",
+  "scientific": "Enchylaena tomentosa",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "ruby salt bush berry",
+  "origin": "native-sa",
+  "detail": "Native fruit documented in the botanical reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/2786"
+   ]
+  ]
+ },
+ {
+  "name": "Fleshy saltbush",
+  "scientific": "Rhagodia crassifolia",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "salt bush berries",
+  "origin": "native-sa",
+  "detail": "Botanical reference records traditional fruit use.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/635"
+   ]
+  ]
+ },
+ {
+  "name": "Seaberry saltbush",
+  "scientific": "Rhagodia candolleana subsp. candolleana",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "salt bush berries",
+  "origin": "native-sa",
+  "detail": "Botanical reference records traditional fruit use.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3640"
+   ]
+  ]
+ },
+ {
+  "name": "Coast beard-heath",
+  "scientific": "Leucopogon parviflorus",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "coastal beard heath berries",
+  "origin": "native-sa",
+  "detail": "Traditional fruit recorded in the South East SA guide.",
+  "sources": [
+   [
+    "Landscape SA • Bush Food Plants of the South East",
+    "https://cdn.environment.sa.gov.au/landscape/docs/lc/BushFoods-Poster-v2.pdf"
+   ]
+  ]
+ },
+ {
+  "name": "Bower spinach",
+  "scientific": "Tetragonia implexicoma",
+  "categories": [
+   "vegetables"
+  ],
+  "terms": "native spinach greens",
+  "origin": "native-sa",
+  "detail": "Local native leafy vegetable; source distinguishes leaves from bird-food berries.",
+  "sources": [
+   [
+    "SA Department for Environment and Water • Native groundcovers",
+    "https://www.environment.sa.gov.au/goodliving/posts/2025/10/south-australian-native-groundcovers"
+   ]
+  ]
+ },
+ {
+  "name": "Warrigal greens",
+  "scientific": "Tetragonia tetragonioides",
+  "categories": [
+   "vegetables"
+  ],
+  "terms": "native spinach new zealand spinach greens",
+  "origin": "native-sa",
+  "detail": "Documented native vegetable. Contains oxalates; not a raw-foraging or preparation guide.",
+  "sources": [
+   [
+    "Green Adelaide • Edible native plants",
+    "https://www.greenadelaide.sa.gov.au/news/2022-edible-native-plants"
+   ],
+   [
+    "Warndu • Indigenous-owned First Nations food guide",
+    "https://warndu.com/blogs/first-nations-food-guide/get-your-warrigal-greens"
+   ]
+  ]
+ },
+ {
+  "name": "River mint",
+  "scientific": "Mentha australis",
+  "categories": [
+   "herbs",
+   "medicinal"
+  ],
+  "terms": "native mint wild mint",
+  "origin": "native-sa",
+  "detail": "Traditional culinary and medicinal herb; historical use does not establish clinical safety.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/2895"
+   ],
+   [
+    "Murraylands and Riverland Landscape Board • River mint",
+    "https://cdn.environment.sa.gov.au/landscape/docs/mr/Native-food-fact-sheet_river-mint.pdf"
+   ],
+   [
+    "Warndu • Indigenous-owned First Nations food guide",
+    "https://warndu.com/blogs/first-nations-food-guide/aussie-wild-mint"
+   ]
+  ]
+ },
+ {
+  "name": "Native lemongrass",
+  "scientific": "Cymbopogon ambiguus",
+  "categories": [
+   "herbs"
+  ],
+  "terms": "scent grass lemon grass",
+  "origin": "native-sa",
+  "detail": "Culinary herb documented by Green Adelaide; native range confirmed by the State Herbarium.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/2785"
+   ],
+   [
+    "Green Adelaide • Edible native plants",
+    "https://www.greenadelaide.sa.gov.au/news/2022-edible-native-plants"
+   ]
+  ]
+ },
+ {
+  "name": "Golden wattle",
+  "scientific": "Acacia pycnantha",
+  "categories": [
+   "seeds",
+   "medicinal",
+   "fibre"
+  ],
+  "terms": "wattleseed wattle seed",
+  "origin": "native-sa",
+  "detail": "Documented traditional food, fibre and medicine; do not assume other wattle species are edible.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/2715"
+   ],
+   [
+    "Leanne Williams (Buandig) • Bush Tucker Foods for Adelaide Area, published by Sustainable Communities SA",
+    "https://www.sustainablecommunitiessa.org.au/wp-content/uploads/2021/12/Appendices-GGGYO-2021.pdf#page=3"
+   ],
+   [
+    "Barossa Bushgardens • Traditional Uses Trail",
+    "https://www.barossa.sa.gov.au/assets/downloads/brochures/barossa-bushgardens-traditional-uses-trail-brochure.pdf"
+   ]
+  ]
+ },
+ {
+  "name": "Black wattle",
+  "scientific": "Acacia mearnsii",
+  "categories": [
+   "food"
+  ],
+  "terms": "wattle gum",
+  "origin": "native-sa",
+  "detail": "Traditional food use documented for this species; not other wattles.",
+  "sources": [
+   [
+    "Landscape SA • Bush Food Plants of the South East",
+    "https://cdn.environment.sa.gov.au/landscape/docs/lc/BushFoods-Poster-v2.pdf"
+   ]
+  ]
+ },
+ {
+  "name": "Common reed",
+  "scientific": "Phragmites australis",
+  "categories": [
+   "food",
+   "fibre"
+  ],
+  "terms": "reed shoots",
+  "origin": "native-sa",
+  "detail": "Traditional food and material uses documented in the South East guide.",
+  "sources": [
+   [
+    "Landscape SA • Bush Food Plants of the South East",
+    "https://cdn.environment.sa.gov.au/landscape/docs/lc/BushFoods-Poster-v2.pdf"
+   ]
+  ]
+ },
+ {
+  "name": "Chocolate lily",
+  "scientific": "Arthropodium strictum",
+  "categories": [
+   "food"
+  ],
+  "terms": "common vanilla lily tuber",
+  "origin": "native-sa",
+  "detail": "Traditional food history; do not dig up wild plants without permission and expert guidance.",
+  "sources": [
+   [
+    "Landscape SA • Bush Food Plants of the South East",
+    "https://cdn.environment.sa.gov.au/landscape/docs/lc/BushFoods-Poster-v2.pdf"
+   ],
+   [
+    "Leanne Williams (Buandig) • Bush Tucker Foods for Adelaide Area, published by Sustainable Communities SA",
+    "https://www.sustainablecommunitiessa.org.au/wp-content/uploads/2021/12/Appendices-GGGYO-2021.pdf#page=3"
+   ]
+  ]
+ },
+ {
+  "name": "Milkmaids",
+  "scientific": "Burchardia umbellata",
+  "categories": [
+   "food"
+  ],
+  "terms": "milk maid tuber",
+  "origin": "native-sa",
+  "detail": "Traditional food history; not wild-harvest advice.",
+  "sources": [
+   [
+    "Landscape SA • Bush Food Plants of the South East",
+    "https://cdn.environment.sa.gov.au/landscape/docs/lc/BushFoods-Poster-v2.pdf"
+   ]
+  ]
+ },
+ {
+  "name": "Narrow-leaf bulrush",
+  "scientific": "Typha domingensis",
+  "categories": [
+   "food",
+   "fibre"
+  ],
+  "terms": "bulrush reed cumbungi",
+  "origin": "native-sa",
+  "detail": "Traditional food and fibre history, documented in the South East SA guide.",
+  "sources": [
+   [
+    "Landscape SA • Bush Food Plants of the South East",
+    "https://cdn.environment.sa.gov.au/landscape/docs/lc/BushFoods-Poster-v2.pdf"
+   ]
+  ]
+ },
+ {
+  "name": "Silver banksia",
+  "scientific": "Banksia marginata",
+  "categories": [
+   "food"
+  ],
+  "terms": "banksia nectar",
+  "origin": "native-sa",
+  "detail": "Traditional nectar use documented in South East SA.",
+  "sources": [
+   [
+    "Landscape SA • Bush Food Plants of the South East",
+    "https://cdn.environment.sa.gov.au/landscape/docs/lc/BushFoods-Poster-v2.pdf"
+   ],
+   [
+    "Barossa Bushgardens • Traditional Uses Trail",
+    "https://www.barossa.sa.gov.au/assets/downloads/brochures/barossa-bushgardens-traditional-uses-trail-brochure.pdf"
+   ]
+  ]
+ },
+ {
+  "name": "Kangaroo grass",
+  "scientific": "Themeda triandra",
+  "categories": [
+   "seeds",
+   "fibre"
+  ],
+  "terms": "native grass grain",
+  "origin": "native-sa",
+  "detail": "Traditional grain and fibre use documented in the Adelaide-area guide.",
+  "sources": [
+   [
+    "Leanne Williams (Buandig) • Bush Tucker Foods for Adelaide Area, published by Sustainable Communities SA",
+    "https://www.sustainablecommunitiessa.org.au/wp-content/uploads/2021/12/Appendices-GGGYO-2021.pdf#page=3"
+   ],
+   [
+    "Barossa Bushgardens • Traditional Uses Trail",
+    "https://www.barossa.sa.gov.au/assets/downloads/brochures/barossa-bushgardens-traditional-uses-trail-brochure.pdf"
+   ]
+  ]
+ },
+ {
+  "name": "Small-leaved clematis",
+  "scientific": "Clematis microphylla",
+  "categories": [
+   "medicinal",
+   "fibre"
+  ],
+  "terms": "old man beard clematis",
+  "origin": "native-sa",
+  "detail": "Historical medicinal and fibre use. Not an edible-foraging recommendation; do not self-administer.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/2811"
+   ],
+   [
+    "Barossa Bushgardens • Traditional Uses Trail",
+    "https://www.barossa.sa.gov.au/assets/downloads/brochures/barossa-bushgardens-traditional-uses-trail-brochure.pdf"
+   ]
+  ]
+ },
+ {
+  "name": "Crane’s bill",
+  "scientific": "Geranium retrorsum",
+  "categories": [
+   "medicinal"
+  ],
+  "terms": "cranesbill native geranium",
+  "origin": "native-sa",
+  "detail": "Historical medicinal use documented by the State Herbarium; not treatment advice.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/137"
+   ]
+  ]
+ },
+ {
+  "name": "Drooping sheoak",
+  "scientific": "Allocasuarina verticillata",
+  "categories": [
+   "medicinal"
+  ],
+  "terms": "she oak sheoak",
+  "origin": "native-sa",
+  "detail": "Historical medicinal use documented by the State Herbarium; no treatment instructions.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/2669"
+   ]
+  ]
+ },
+ {
+  "name": "Slaty sheoak",
+  "scientific": "Allocasuarina muelleriana subsp. muelleriana",
+  "categories": [
+   "medicinal"
+  ],
+  "terms": "she oak sheoak",
+  "origin": "native-sa",
+  "detail": "Historical medicinal use documented by the State Herbarium; no treatment instructions.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/674"
+   ]
+  ]
+ },
+ {
+  "name": "Small bull oak",
+  "scientific": "Allocasuarina striata",
+  "categories": [
+   "medicinal"
+  ],
+  "terms": "sheoak bull oak",
+  "origin": "native-sa",
+  "detail": "Historical medicinal use documented by the State Herbarium; no treatment instructions.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3320"
+   ]
+  ]
+ },
+ {
+  "name": "Pale flax-lily",
+  "scientific": "Dianella longifolia",
+  "categories": [
+   "medicinal",
+   "fibre"
+  ],
+  "terms": "flax lily",
+  "origin": "native-sa",
+  "detail": "Historical medicinal use only. Botanical source warns this plant is harmful if eaten.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/6917"
+   ]
+  ]
+ },
+ {
+  "name": "Spreading flax-lily",
+  "scientific": "Dianella revoluta",
+  "categories": [
+   "medicinal",
+   "fibre"
+  ],
+  "terms": "black anther flax lily",
+  "origin": "native-sa",
+  "detail": "Historical medicinal and weaving use. Some flax-lily species are poisonous; not an edible entry.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/2782"
+   ],
+   [
+    "Barossa Bushgardens • Traditional Uses Trail",
+    "https://www.barossa.sa.gov.au/assets/downloads/brochures/barossa-bushgardens-traditional-uses-trail-brochure.pdf"
+   ]
+  ]
+ },
+ {
+  "name": "Sticky hopbush",
+  "scientific": "Dodonaea viscosa",
+  "categories": [
+   "medicinal"
+  ],
+  "terms": "hop bush hopbush",
+  "origin": "native-sa",
+  "detail": "Historical medicinal use in the Adelaide-area and Barossa references; no treatment advice.",
+  "sources": [
+   [
+    "Leanne Williams (Buandig) • Bush Tucker Foods for Adelaide Area, published by Sustainable Communities SA",
+    "https://www.sustainablecommunitiessa.org.au/wp-content/uploads/2021/12/Appendices-GGGYO-2021.pdf#page=3"
+   ],
+   [
+    "Barossa Bushgardens • Traditional Uses Trail",
+    "https://www.barossa.sa.gov.au/assets/downloads/brochures/barossa-bushgardens-traditional-uses-trail-brochure.pdf"
+   ]
+  ]
+ },
+ {
+  "name": "Apple",
+  "scientific": "Malus domestica",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "apple apples orchard",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17899"
+   ]
+  ]
+ },
+ {
+  "name": "Royal Gala apple",
+  "scientific": "Malus domestica 'Royal Gala'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "apple apples orchard",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17899"
+   ]
+  ]
+ },
+ {
+  "name": "Golden Delicious apple",
+  "scientific": "Malus domestica 'Golden Delicious'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "apple apples orchard",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17899"
+   ]
+  ]
+ },
+ {
+  "name": "Cox’s Orange Pippin apple",
+  "scientific": "Malus domestica 'Cox’s Orange Pippin'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "apple apples orchard",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17899"
+   ]
+  ]
+ },
+ {
+  "name": "Red Fuji apple",
+  "scientific": "Malus domestica 'Red Fuji'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "apple apples orchard",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17899"
+   ]
+  ]
+ },
+ {
+  "name": "Granny Smith apple",
+  "scientific": "Malus domestica 'Granny Smith'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "apple apples orchard",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17899"
+   ]
+  ]
+ },
+ {
+  "name": "Pink Lady apple",
+  "scientific": "Malus domestica 'Pink Lady'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "apple apples orchard",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17899"
+   ]
+  ]
+ },
+ {
+  "name": "Pear",
+  "scientific": "Pyrus communis",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "pear pears orchard",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17932"
+   ]
+  ]
+ },
+ {
+  "name": "Beurre Bosc pear",
+  "scientific": "Pyrus communis 'Beurre Bosc'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "pear pears orchard",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17932"
+   ]
+  ]
+ },
+ {
+  "name": "Corella pear",
+  "scientific": "Pyrus communis 'Corella'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "pear pears orchard",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17932"
+   ]
+  ]
+ },
+ {
+  "name": "Josephine pear",
+  "scientific": "Pyrus communis 'Josephine'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "pear pears orchard",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17932"
+   ]
+  ]
+ },
+ {
+  "name": "Packham’s Triumph pear",
+  "scientific": "Pyrus communis 'Packham’s Triumph'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "pear pears orchard",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17932"
+   ]
+  ]
+ },
+ {
+  "name": "Apricot",
+  "scientific": "Prunus armeniaca",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "apricot stone fruit",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17920"
+   ]
+  ]
+ },
+ {
+  "name": "Divinity apricot",
+  "scientific": "Prunus armeniaca 'Divinity'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "apricot stone fruit",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17920"
+   ]
+  ]
+ },
+ {
+  "name": "Moorpark apricot",
+  "scientific": "Prunus armeniaca 'Moorpark'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "apricot stone fruit",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17920"
+   ]
+  ]
+ },
+ {
+  "name": "Story apricot",
+  "scientific": "Prunus armeniaca 'Story'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "apricot stone fruit",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17920"
+   ]
+  ]
+ },
+ {
+  "name": "Trevatt apricot",
+  "scientific": "Prunus armeniaca 'Trevatt'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "apricot stone fruit",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17920"
+   ]
+  ]
+ },
+ {
+  "name": "Glengarry apricot",
+  "scientific": "Prunus armeniaca 'Glengarry'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "apricot stone fruit",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17920"
+   ]
+  ]
+ },
+ {
+  "name": "Tilton apricot",
+  "scientific": "Prunus armeniaca 'Tilton'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "apricot stone fruit",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17920"
+   ]
+  ]
+ },
+ {
+  "name": "Hunter apricot",
+  "scientific": "Prunus armeniaca 'Hunter'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "apricot stone fruit",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17920"
+   ]
+  ]
+ },
+ {
+  "name": "Peach",
+  "scientific": "Prunus persica",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "peach stone fruit",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17926"
+   ]
+  ]
+ },
+ {
+  "name": "Anzac peach",
+  "scientific": "Prunus persica 'Anzac'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "peach stone fruit",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17926"
+   ]
+  ]
+ },
+ {
+  "name": "Daisy peach",
+  "scientific": "Prunus persica 'Daisy'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "peach stone fruit",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17926"
+   ]
+  ]
+ },
+ {
+  "name": "Elberta peach",
+  "scientific": "Prunus persica 'Elberta'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "peach stone fruit",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17926"
+   ]
+  ]
+ },
+ {
+  "name": "Sweet cherry",
+  "scientific": "Prunus avium",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "cherry cherries stone fruit",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17921"
+   ]
+  ]
+ },
+ {
+  "name": "Lapins sweet cherry",
+  "scientific": "Prunus avium 'Lapins'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "cherry cherries stone fruit",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17921"
+   ]
+  ]
+ },
+ {
+  "name": "Sunburst sweet cherry",
+  "scientific": "Prunus avium 'Sunburst'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "cherry cherries stone fruit",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17921"
+   ]
+  ]
+ },
+ {
+  "name": "Stella sweet cherry",
+  "scientific": "Prunus avium 'Stella'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "cherry cherries stone fruit",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17921"
+   ]
+  ]
+ },
+ {
+  "name": "Mandarin",
+  "scientific": "Citrus reticulata",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "mandarin citrus",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17823"
+   ]
+  ]
+ },
+ {
+  "name": "Imperial mandarin",
+  "scientific": "Citrus reticulata 'Imperial'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "mandarin citrus",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17823"
+   ]
+  ]
+ },
+ {
+  "name": "Emperor mandarin",
+  "scientific": "Citrus reticulata 'Emperor'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "mandarin citrus",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17823"
+   ]
+  ]
+ },
+ {
+  "name": "Clementine mandarin",
+  "scientific": "Citrus reticulata 'Clementine'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "mandarin citrus",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17823"
+   ]
+  ]
+ },
+ {
+  "name": "Ellendale mandarin",
+  "scientific": "Citrus reticulata 'Ellendale'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "mandarin citrus",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17823"
+   ]
+  ]
+ },
+ {
+  "name": "Fig",
+  "scientific": "Ficus carica",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "fig figs",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17875"
+   ]
+  ]
+ },
+ {
+  "name": "Black Genoa fig",
+  "scientific": "Ficus carica 'Black Genoa'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "fig figs",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17875"
+   ]
+  ]
+ },
+ {
+  "name": "White Genoa fig",
+  "scientific": "Ficus carica 'White Genoa'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "fig figs",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17875"
+   ]
+  ]
+ },
+ {
+  "name": "Brown Turkey fig",
+  "scientific": "Ficus carica 'Brown Turkey'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "fig figs",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17875"
+   ]
+  ]
+ },
+ {
+  "name": "Pomegranate",
+  "scientific": "Punica granatum",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "pomegranate",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3639"
+   ]
+  ]
+ },
+ {
+  "name": "Ben Hur pomegranate",
+  "scientific": "Punica granatum 'Ben Hur'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "pomegranate",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3639"
+   ]
+  ]
+ },
+ {
+  "name": "Wonderful pomegranate",
+  "scientific": "Punica granatum 'Wonderful'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "pomegranate",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3639"
+   ]
+  ]
+ },
+ {
+  "name": "Elche pomegranate",
+  "scientific": "Punica granatum 'Elche'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "pomegranate",
+  "origin": "cultivated",
+  "detail": "Named fruit cultivar listed in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/3639"
+   ]
+  ]
+ },
+ {
+  "name": "Quince",
+  "scientific": "Cydonia oblonga",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "quince",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17841"
+   ]
+  ]
+ },
+ {
+  "name": "Chinese quince",
+  "scientific": "Cydonia sinensis",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "quince",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/18193"
+   ]
+  ]
+ },
+ {
+  "name": "Japanese persimmon",
+  "scientific": "Diospyros kaki",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "persimmon",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17842"
+   ]
+  ]
+ },
+ {
+  "name": "Medlar",
+  "scientific": "Mespilus germanica",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "medlar",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17989"
+   ]
+  ]
+ },
+ {
+  "name": "Feijoa",
+  "scientific": "Acca sellowiana",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "pineapple guava feijoa",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17779"
+   ]
+  ]
+ },
+ {
+  "name": "Black mulberry",
+  "scientific": "Morus nigra",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "mulberry",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17901"
+   ]
+  ]
+ },
+ {
+  "name": "White mulberry",
+  "scientific": "Morus alba",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "mulberry",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17900"
+   ]
+  ]
+ },
+ {
+  "name": "Shahtoot mulberry",
+  "scientific": "Morus 'Shahtoot'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "mulberry",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17902"
+   ]
+  ]
+ },
+ {
+  "name": "Eureka lemon",
+  "scientific": "Citrus limon 'Eureka'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "lemon citrus",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17819"
+   ]
+  ]
+ },
+ {
+  "name": "Lisbon lemon",
+  "scientific": "Citrus limon 'Lisbon'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "lemon citrus",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17820"
+   ]
+  ]
+ },
+ {
+  "name": "Meyer lemon",
+  "scientific": "Citrus limon x sinensis 'Meyer'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "lemon citrus",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17821"
+   ]
+  ]
+ },
+ {
+  "name": "Tahiti lime",
+  "scientific": "Citrus latifolia",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "persian lime citrus",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17818"
+   ]
+  ]
+ },
+ {
+  "name": "Key lime",
+  "scientific": "Citrus aurantifolia",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "lime citrus",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17816"
+   ]
+  ]
+ },
+ {
+  "name": "Valencia orange",
+  "scientific": "Citrus x sinensis 'Valencia'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "orange citrus",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17828"
+   ]
+  ]
+ },
+ {
+  "name": "Washington Navel orange",
+  "scientific": "Citrus x sinensis 'Washington Navel'",
+  "categories": [
+   "fruit"
+  ],
+  "terms": "orange citrus",
+  "origin": "cultivated",
+  "detail": "Documented cultivated fruit crop in the SA horticultural reference.",
+  "sources": [
+   [
+    "Botanic Gardens and State Herbarium of SA • Plant Selector+",
+    "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17827"
+   ]
+  ]
+ }
+];
+const CATALOGUE=VERIFIED_LIBRARY.flatMap(r=>r.categories.map(category=>({...r,category,source:r.sources[0][0]})));
 // A deliberately non-exhaustive, locally cached catalogue of common names,
 // SA-relevant garden/orchard varieties and native or introduced taxa.
 // Names are not verified sightings, identifications or consumption advice.
-const CATALOGUE=[];
+const LEGACY_CATEGORY_HINTS=[];
 function catalogueGroup(category,scientific,terms,entries){
- for(const name of entries.split('|'))CATALOGUE.push({name,scientific,category,terms,source:'Local name guide'});
+ for(const name of entries.split('|'))LEGACY_CATEGORY_HINTS.push({name,scientific,category,terms,source:'Local name guide'});
 }
 // Orchard varieties: names include the crop, so searching "apple" finds them.
 catalogueGroup('fruit','Malus domestica','apple apples orchard pomme','Apple (variety unknown)|Pink Lady apple (Cripps Pink)|Granny Smith apple|Royal Gala apple|Gala apple|Fuji apple|Golden Delicious apple|Red Delicious apple|Sundowner apple (Cripps Red)|Jonathan apple|Akane apple|Jazz apple (Scifresh)|Kanzi apple (Nicoter)|Mi Apple|Missile apple|Braeburn apple|Cox’s Orange Pippin apple|Gravenstein apple|Jonagold apple|Lady Williams apple');
@@ -199,6 +1701,65 @@ function catalogueMatches(query,filter='all'){
  .sort((a,b)=>scoreName(b,q)-scoreName(a,q)).slice(0,24);
 }
 function scoreName(r,q){const name=normName(r.name);return(name===q?100:0)+(name.startsWith(q)?25:0)+(normName(r.terms).split(' ').includes(q)?15:0)+(name.includes(q)?8:0);}
+// Alphabetical library, reusing the existing local reference catalogue.
+const LIBRARY_ROWS=[...VERIFIED_LIBRARY].sort((a,b)=>a.name.localeCompare(b.name,'en-AU',{sensitivity:'base'}));
+function filterLibrary(query,category='all',letter='all',origin='all'){
+ const words=normName(query).split(' ').filter(Boolean);
+ return LIBRARY_ROWS.filter(r=>{
+  const name=normName(r.name);
+  const hay=normName([r.name,r.scientific,r.terms,r.detail,r.origin==='native-sa'?'native South Australia':'cultivated tree orchard',...r.categories.map(c=>CATEGORIES[c]?.label||c)].join(' '));
+  return (category==='all'||r.categories.includes(category))&&(origin==='all'||r.origin===origin)&&(letter==='all'||name.startsWith(letter.toLowerCase()))&&words.every(w=>hay.includes(w));
+ });
+}
+function libraryMapQuery(name){return name.replace(/\s*\((?:variety unknown|species unknown|genus unknown; unverified|unverified|cultivated)\)\s*$/i,'').trim();}
+function showLibrary(){
+ hideSearchSuggestions?.();
+ document.querySelector('.sidebar').classList.remove('open');
+ renderLibrary();
+ showDialog('libraryDialog');
+ $('librarySearch').focus();
+}
+function renderLibrary(){
+ const q=$('librarySearch').value,rows=filterLibrary(q,$('libraryCategory').value,$('libraryLetter').value,$('libraryOrigin').value);
+ const root=$('libraryEntries');root.replaceChildren();root.scrollTop=0;
+ $('libraryCount').textContent=rows.length+' '+(rows.length===1?'entry':'entries')+' · '+LIBRARY_ROWS.length+' in catalogue';
+ if(!rows.length){root.append(make('p','No matching sourced entries. Try another name, category, origin or letter.','library-empty'));return;}
+ let current='',group;
+ for(const r of rows){
+  const first=normName(r.name).charAt(0).toUpperCase()||'#';
+  if(first!==current){
+   current=first;group=make('section',undefined,'library-group');const h=make('h3',first,'library-letter');group.append(h);root.append(group);
+  }
+  const row=make('article',undefined,'library-entry');
+  const name=make('div',undefined,'library-name');name.append(make('h4',r.name),make('p',r.scientific,'library-botanical'));
+  const tags=make('div',undefined,'library-tags');
+  for(const category of r.categories){const tag=make('span',undefined,'tag library-tag');tag.append(categoryIcon(category),document.createTextNode(category==='medicinal'?'Traditional medicinal history':CATEGORIES[category]?.label||category));tags.append(tag);}
+  tags.append(make('span',r.origin==='native-sa'?'Native to South Australia':'Cultivated fruit reference','tag library-origin'));
+  name.append(tags,make('p',r.detail,'library-description'));
+  const sources=make('div',undefined,'library-sources');
+  for(const [label,url] of r.sources){
+   const ref=make('a',label+' ↗','library-source');ref.href=url;ref.target='_blank';ref.rel='noopener noreferrer';sources.append(ref);
+  }
+  name.append(sources);
+  const actions=make('div',undefined,'library-actions');
+  const find=make('button','Find on map','btn subtle library-find');find.type='button';find.onclick=()=>{
+   closeDialog('libraryDialog');category='all';renderFilters();$('search').value=libraryMapQuery(r.name);selected=null;render();focusPlantMatches();
+  };
+  actions.append(find);row.append(name,actions);group.append(row);
+ }
+}
+function wireLibrary(){
+ const category=$('libraryCategory');
+ for(const [key,value] of Object.entries(CATEGORIES)){
+  const count=LIBRARY_ROWS.filter(r=>r.categories.includes(key)).length;
+  if(!count)continue;
+  const o=make('option',key==='medicinal'?'Traditional medicinal history':value.label);o.value=key;category.append(o);
+ }
+ const index=$('libraryLetter');
+ for(const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'){if(LIBRARY_ROWS.some(r=>normName(r.name).startsWith(letter.toLowerCase()))){const o=make('option',letter);o.value=letter;index.append(o);}}
+ $('libraryBtn').onclick=showLibrary;$('mobileLibrary').onclick=showLibrary;
+ $('librarySearch').addEventListener('input',renderLibrary);category.onchange=renderLibrary;index.onchange=renderLibrary;$('libraryOrigin').onchange=renderLibrary;
+}
 const taxonomyCache=new Map();
 async function taxonomyNames(query,signal){
  const q=normName(query);
@@ -239,7 +1800,7 @@ function setupNameSuggestions(inputId,boxId,mode){
   const unique=records.filter(r=>{const k=normName(r.name);if(seen.has(k))return false;seen.add(k);return true;}).slice(0,8);
   box.replaceChildren();
   addGroup('Recorded on your visible map',unique);
-  addGroup('Plant & variety name guide',local.filter(r=>!seen.has(normName(r.name))));
+  addGroup('Source-linked plant & variety names',local.filter((r,i)=>!seen.has(normName(r.name))&&local.findIndex(x=>x.name===r.name&&x.scientific===r.scientific)===i));
   if(!box.childElementCount)box.append(make('p','No local suggestion yet. Keep typing or enter any name.','suggestion-note'));
   box.hidden=false;input.setAttribute('aria-expanded','true');
   if(mode==='pin'&&q.length>=3){
@@ -270,7 +1831,7 @@ const clean=(v)=>String(v??'').trim();
 function legacyCategory(p){
  if(p.category!=='food')return CATEGORIES[p.category]?p.category:'food';
  const name=normName(p.name),scientific=normName(p.scientific_name);
- const direct=CATALOGUE.filter(r=>['fruit','nuts','herbs','vegetables','seeds','flowers','fungi'].includes(r.category)&&(normName(r.name)===name||(scientific.length>3&&normName(r.scientific)===scientific)||normName(r.terms).split(' ').includes(name)));
+ const direct=LEGACY_CATEGORY_HINTS.filter(r=>['fruit','nuts','herbs','vegetables','seeds','flowers','fungi'].includes(r.category)&&(normName(r.name)===name||(scientific.length>3&&normName(r.scientific)===scientific)||normName(r.terms).split(' ').includes(name)));
  const unique=new Set(direct.map(r=>r.category));return unique.size===1?[...unique][0]:'food';
 }
 function validCategories(values){return [...new Set((Array.isArray(values)?values:[]).filter(c=>Object.hasOwn(CATEGORIES,c)))];}
@@ -564,7 +2125,7 @@ function wire(){
  $('accountDialog').addEventListener('close',()=>{$('passwordInput').value='';$('confirmPassword').value='';if(accountMode!=='recovery'){accountMode='signin';}});
  $('pinDialog').addEventListener('close',()=>hidePinSuggestions());
  for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>closeDialog(b.dataset.close);
- for(const id of ['addBtn','mobileAdd','mapAddBtn'])$(id).onclick=()=>openPin();
+ $('mapAddBtn').onclick=()=>openPin();wireLibrary();
  for(const id of ['identifyBtn','mobileIdentify','mapIdentifyBtn'])$(id).onclick=openIdentify;
  for(const id of ['accountBtn','mobileAccount'])$(id).onclick=()=>{openAccount();};
  $('installBtn').hidden=false;$('installBtn').onclick=installApp;$('mobileInstall').onclick=installApp;$('guideBtn').onclick=()=>showDialog('guideDialog');$('mobileExplore').onclick=()=>document.querySelector('.sidebar').classList.toggle('open');
